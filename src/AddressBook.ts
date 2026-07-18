@@ -4,9 +4,14 @@ import { Contact } from "./Contact";
 const prompt = promptSync();
 
 export class AddressBook {
+
     private contacts: Contact[] = [];
 
-    // UC2 & UC7 - Add Contact with Duplicate Check
+    // UC9 - Dictionaries
+    private cityDictionary: Map<string, Contact[]> = new Map();
+    private stateDictionary: Map<string, Contact[]> = new Map();
+
+    // UC2 & UC7 - Add Contact
     addContact(contact: Contact): void {
 
         const isDuplicate = this.contacts.some(person => person.equals(contact));
@@ -17,6 +22,19 @@ export class AddressBook {
         }
 
         this.contacts.push(contact);
+
+        // UC9 - City Dictionary
+        if (!this.cityDictionary.has(contact.city)) {
+            this.cityDictionary.set(contact.city, []);
+        }
+        this.cityDictionary.get(contact.city)?.push(contact);
+
+        // UC9 - State Dictionary
+        if (!this.stateDictionary.has(contact.state)) {
+            this.stateDictionary.set(contact.state, []);
+        }
+        this.stateDictionary.get(contact.state)?.push(contact);
+
         console.log("\nContact added successfully!");
     }
 
@@ -57,12 +75,29 @@ export class AddressBook {
             return;
         }
 
+        const deletedContact = this.contacts[index];
+
+        // Remove from dictionaries
+        this.cityDictionary.set(
+            deletedContact.city,
+            (this.cityDictionary.get(deletedContact.city) || []).filter(
+                person => !person.equals(deletedContact)
+            )
+        );
+
+        this.stateDictionary.set(
+            deletedContact.state,
+            (this.stateDictionary.get(deletedContact.state) || []).filter(
+                person => !person.equals(deletedContact)
+            )
+        );
+
         this.contacts.splice(index, 1);
 
         console.log("\nContact deleted successfully!");
     }
 
-    // UC5 - Display Multiple Contacts
+    // UC5 - Display Contacts
     displayContacts(): void {
 
         if (this.contacts.length === 0) {
@@ -80,7 +115,7 @@ export class AddressBook {
         console.log("\n==================================");
     }
 
-    // UC8 - Search Contact by City
+    // UC8 - Search by City
     searchByCity(city: string): void {
 
         const result = this.contacts.filter(
@@ -97,7 +132,7 @@ export class AddressBook {
         result.forEach(contact => contact.display());
     }
 
-    // UC8 - Search Contact by State
+    // UC8 - Search by State
     searchByState(state: string): void {
 
         const result = this.contacts.filter(
@@ -112,5 +147,35 @@ export class AddressBook {
         console.log(`\nContacts in ${state}:`);
 
         result.forEach(contact => contact.display());
+    }
+
+    // UC9 - View Persons by City
+    viewPersonsByCity(city: string): void {
+
+        const persons = this.cityDictionary.get(city);
+
+        if (!persons || persons.length === 0) {
+            console.log(`\nNo contacts found in ${city}`);
+            return;
+        }
+
+        console.log(`\nPersons in ${city}:`);
+
+        persons.forEach(person => person.display());
+    }
+
+    // UC9 - View Persons by State
+    viewPersonsByState(state: string): void {
+
+        const persons = this.stateDictionary.get(state);
+
+        if (!persons || persons.length === 0) {
+            console.log(`\nNo contacts found in ${state}`);
+            return;
+        }
+
+        console.log(`\nPersons in ${state}:`);
+
+        persons.forEach(person => person.display());
     }
 }

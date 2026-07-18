@@ -8,7 +8,8 @@ console.log("========== Welcome to Address Book System ==========");
 
 const system = new AddressBookSystem();
 
-const bookName = prompt("Enter Address Book Name: ");
+// UC6 - Create Address Book
+const bookName = prompt("\nEnter Address Book Name: ");
 system.addAddressBook(bookName);
 
 const addressBook = system.getAddressBook(bookName);
@@ -17,8 +18,9 @@ if (addressBook) {
 
     let choice: string;
 
-    // UC2 & UC5 - Add Multiple Contacts
+    // ================= UC2 & UC5 =================
     do {
+
         console.log("\nEnter Contact Details:");
 
         const firstName = prompt("First Name: ");
@@ -41,6 +43,7 @@ if (addressBook) {
             email
         );
 
+        // UC7 Duplicate Check happens inside addContact()
         addressBook.addContact(contact);
 
         choice = prompt("\nDo you want to add another contact? (yes/no): ");
@@ -51,29 +54,35 @@ if (addressBook) {
     console.log("\n========== Address Book ==========");
     addressBook.displayContacts();
 
-    // UC3 - Edit Contact
+    // ================= UC3 =================
     const editName = prompt("\nEnter First Name to Edit: ");
     addressBook.editContact(editName);
 
     console.log("\n========== After Editing ==========");
     addressBook.displayContacts();
 
-    // UC4 - Delete Contact
+    // ================= UC4 =================
     const deleteName = prompt("\nEnter First Name to Delete: ");
     addressBook.deleteContact(deleteName);
 
     console.log("\n========== After Deletion ==========");
     addressBook.displayContacts();
 
-    // UC8 - Search by City
-    const city = prompt("\nEnter City to Search: ");
-    addressBook.searchByCity(city);
+    // ================= UC8 =================
+    const searchCity = prompt("\nEnter City to Search: ");
+    addressBook.searchByCity(searchCity);
 
-    // UC8 - Search by State
-    const state = prompt("\nEnter State to Search: ");
-    addressBook.searchByState(state);
+    const searchState = prompt("\nEnter State to Search: ");
+    addressBook.searchByState(searchState);
+
+    // ================= UC9 =================
+    const viewCity = prompt("\nEnter City to View Persons: ");
+    addressBook.viewPersonsByCity(viewCity);
+
+    const viewState = prompt("\nEnter State to View Persons: ");
+    addressBook.viewPersonsByState(viewState);
 }
 
-// UC6 - Display Address Books
-console.log("\n========== Address Books ==========");
+// Display Address Books
+console.log("\n========== Available Address Books ==========");
 system.displayAddressBooks();
