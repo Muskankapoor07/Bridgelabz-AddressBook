@@ -9,7 +9,7 @@ export class AddressBook {
     // UC2 - Add Contact
     addContact(contact: Contact): void {
         this.contacts.push(contact);
-        console.log("\nContact added successfully!\n");
+        console.log("\nContact added successfully!");
     }
 
     // UC3 - Edit Contact
@@ -19,7 +19,7 @@ export class AddressBook {
         );
 
         if (!contact) {
-            console.log("\nContact not found!\n");
+            console.log("\nContact not found!");
             return;
         }
 
@@ -33,21 +33,38 @@ export class AddressBook {
         contact.phoneNumber = prompt("Phone Number: ");
         contact.email = prompt("Email: ");
 
-        console.log("\nContact updated successfully!\n");
+        console.log("\nContact updated successfully!");
+    }
+
+    // UC4 - Delete Contact
+    deleteContact(firstName: string): void {
+        const index = this.contacts.findIndex(
+            person => person.firstName.toLowerCase() === firstName.toLowerCase()
+        );
+
+        if (index === -1) {
+            console.log("\nContact not found!");
+            return;
+        }
+
+        this.contacts.splice(index, 1);
+        console.log("\nContact deleted successfully!");
     }
 
     // Display All Contacts
     displayContacts(): void {
         if (this.contacts.length === 0) {
-            console.log("\nAddress Book is empty.\n");
+            console.log("\nAddress Book is empty.");
             return;
         }
 
-        console.log("\n===== Address Book =====");
+        console.log("\n========== Address Book ==========");
 
         this.contacts.forEach((contact, index) => {
             console.log(`\nContact ${index + 1}`);
             contact.display();
         });
+
+        console.log("\n==================================");
     }
 }

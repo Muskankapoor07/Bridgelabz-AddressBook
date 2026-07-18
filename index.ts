@@ -8,7 +8,8 @@ console.log("========== Welcome to Address Book ==========\n");
 
 const addressBook = new AddressBook();
 
-// Add Contact
+// ================= UC2 - Add Contact =================
+
 console.log("Enter Contact Details:");
 
 const firstName = prompt("First Name: ");
@@ -33,15 +34,25 @@ const contact = new Contact(
 
 addressBook.addContact(contact);
 
-// Display Contacts
+// ================= Display Contacts =================
+
 console.log("\nCurrent Address Book:");
 addressBook.displayContacts();
 
-// Edit Contact
+// ================= UC3 - Edit Contact =================
+
 const editName = prompt("\nEnter First Name of Contact to Edit: ");
 
 addressBook.editContact(editName);
 
+console.log("\nAddress Book After Editing:");
+addressBook.displayContacts();
 
-console.log("\nUpdated Address Book:");
+// ================= UC4 - Delete Contact =================
+
+const deleteName = prompt("\nEnter First Name of Contact to Delete: ");
+
+addressBook.deleteContact(deleteName);
+
+console.log("\nAddress Book After Deletion:");
 addressBook.displayContacts();
