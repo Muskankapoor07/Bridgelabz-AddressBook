@@ -4,55 +4,54 @@ import { AddressBook } from "./src/AddressBook";
 
 const prompt = promptSync();
 
-console.log("========== Welcome to Address Book ==========\n");
+console.log("========== Welcome to Address Book ==========");
 
 const addressBook = new AddressBook();
 
-// ================= UC2 - Add Contact =================
+let choice: string;
 
-console.log("Enter Contact Details:");
+do {
+    console.log("\nEnter Contact Details:");
 
-const firstName = prompt("First Name: ");
-const lastName = prompt("Last Name: ");
-const address = prompt("Address: ");
-const city = prompt("City: ");
-const state = prompt("State: ");
-const zip = prompt("Zip Code: ");
-const phoneNumber = prompt("Phone Number: ");
-const email = prompt("Email: ");
+    const firstName = prompt("First Name: ");
+    const lastName = prompt("Last Name: ");
+    const address = prompt("Address: ");
+    const city = prompt("City: ");
+    const state = prompt("State: ");
+    const zip = prompt("Zip Code: ");
+    const phoneNumber = prompt("Phone Number: ");
+    const email = prompt("Email: ");
 
-const contact = new Contact(
-    firstName,
-    lastName,
-    address,
-    city,
-    state,
-    zip,
-    phoneNumber,
-    email
-);
+    const contact = new Contact(
+        firstName,
+        lastName,
+        address,
+        city,
+        state,
+        zip,
+        phoneNumber,
+        email
+    );
 
-addressBook.addContact(contact);
+    addressBook.addContact(contact);
 
-// ================= Display Contacts =================
+    choice = prompt("\nDo you want to add another contact? (yes/no): ");
 
-console.log("\nCurrent Address Book:");
+} while (choice.toLowerCase() === "yes");
+
+console.log("\n========== All Contacts ==========");
 addressBook.displayContacts();
 
-// ================= UC3 - Edit Contact =================
-
-const editName = prompt("\nEnter First Name of Contact to Edit: ");
-
+// UC3
+const editName = prompt("\nEnter First Name to Edit: ");
 addressBook.editContact(editName);
 
-console.log("\nAddress Book After Editing:");
+console.log("\n========== Updated Contacts ==========");
 addressBook.displayContacts();
 
-// ================= UC4 - Delete Contact =================
-
-const deleteName = prompt("\nEnter First Name of Contact to Delete: ");
-
+// UC4
+const deleteName = prompt("\nEnter First Name to Delete: ");
 addressBook.deleteContact(deleteName);
 
-console.log("\nAddress Book After Deletion:");
+console.log("\n========== Final Address Book ==========");
 addressBook.displayContacts();
