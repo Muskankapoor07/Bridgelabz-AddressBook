@@ -28,6 +28,7 @@ export class Contact {
         this.email = email;
     }
 
+    // UC1 - Display Contact Details
     display(): void {
         console.log("------ Contact Details ------");
         console.log(`First Name : ${this.firstName}`);
@@ -38,5 +39,27 @@ export class Contact {
         console.log(`Zip        : ${this.zip}`);
         console.log(`Phone      : ${this.phoneNumber}`);
         console.log(`Email      : ${this.email}`);
+    }
+
+    // UC7 - Check Duplicate Contact
+    equals(other: Contact): boolean {
+        return (
+            this.firstName.toLowerCase() === other.firstName.toLowerCase() &&
+            this.lastName.toLowerCase() === other.lastName.toLowerCase()
+        );
+    }
+
+    // Optional - Better Printing
+    toString(): string {
+        return `
+First Name : ${this.firstName}
+Last Name  : ${this.lastName}
+Address    : ${this.address}
+City       : ${this.city}
+State      : ${this.state}
+Zip        : ${this.zip}
+Phone      : ${this.phoneNumber}
+Email      : ${this.email}
+`;
     }
 }
