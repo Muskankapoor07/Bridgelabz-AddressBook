@@ -1,0 +1,24 @@
+{
+  "name": "bridgelabz-addressbook",
+  "version": "1.0.0",
+  "description": "Address Book application built with TypeScript using Object-Oriented Programming (OOP) principles.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Muskankapoor07/Bridgelabz-AddressBook.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Muskankapoor07/Bridgelabz-AddressBook/issues"
+  },
+  "homepage": "https://github.com/Muskankapoor07/Bridgelabz-AddressBook#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
