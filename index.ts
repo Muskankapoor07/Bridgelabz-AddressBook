@@ -8,7 +8,7 @@ console.log("========== Welcome to Address Book System ==========");
 
 const system = new AddressBookSystem();
 
-// UC6 - Create Address Book
+// ================= UC6 =================
 const bookName = prompt("\nEnter Address Book Name: ");
 system.addAddressBook(bookName);
 
@@ -43,14 +43,14 @@ if (addressBook) {
             email
         );
 
-        // UC7 Duplicate Check happens inside addContact()
+        // UC7 - Duplicate check is handled inside addContact()
         addressBook.addContact(contact);
 
         choice = prompt("\nDo you want to add another contact? (yes/no): ");
 
     } while (choice.toLowerCase() === "yes");
 
-    // Display Contacts
+    // ================= Display Contacts =================
     console.log("\n========== Address Book ==========");
     addressBook.displayContacts();
 
@@ -81,8 +81,15 @@ if (addressBook) {
 
     const viewState = prompt("\nEnter State to View Persons: ");
     addressBook.viewPersonsByState(viewState);
+
+    // ================= UC10 =================
+    const countCity = prompt("\nEnter City to Count Contacts: ");
+    addressBook.countByCity(countCity);
+
+    const countState = prompt("\nEnter State to Count Contacts: ");
+    addressBook.countByState(countState);
 }
 
-// Display Address Books
+// ================= UC6 =================
 console.log("\n========== Available Address Books ==========");
 system.displayAddressBooks();

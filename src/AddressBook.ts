@@ -77,7 +77,7 @@ export class AddressBook {
 
         const deletedContact = this.contacts[index];
 
-        // Remove from dictionaries
+        // Remove from City Dictionary
         this.cityDictionary.set(
             deletedContact.city,
             (this.cityDictionary.get(deletedContact.city) || []).filter(
@@ -85,6 +85,7 @@ export class AddressBook {
             )
         );
 
+        // Remove from State Dictionary
         this.stateDictionary.set(
             deletedContact.state,
             (this.stateDictionary.get(deletedContact.state) || []).filter(
@@ -177,5 +178,21 @@ export class AddressBook {
         console.log(`\nPersons in ${state}:`);
 
         persons.forEach(person => person.display());
+    }
+
+    // UC10 - Count Contacts by City
+    countByCity(city: string): void {
+
+        const count = this.cityDictionary.get(city)?.length || 0;
+
+        console.log(`\nNumber of contacts in ${city}: ${count}`);
+    }
+
+    // UC10 - Count Contacts by State
+    countByState(state: string): void {
+
+        const count = this.stateDictionary.get(state)?.length || 0;
+
+        console.log(`\nNumber of contacts in ${state}: ${count}`);
     }
 }
