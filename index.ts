@@ -42,6 +42,6 @@ const editName = prompt("\nEnter First Name of Contact to Edit: ");
 
 addressBook.editContact(editName);
 
-// Display Updated Contacts
+
 console.log("\nUpdated Address Book:");
 addressBook.displayContacts();
