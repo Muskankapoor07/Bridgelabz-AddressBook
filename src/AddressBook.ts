@@ -195,7 +195,62 @@ export class AddressBook {
 
         console.log(`\nNumber of contacts in ${state}: ${count}`);
     }
+// UC12 - Sort Contacts by City
+sortByCity(): void {
 
+    if (this.contacts.length === 0) {
+        console.log("\nAddress Book is empty.");
+        return;
+    }
+
+    this.contacts.sort((a, b) =>
+        a.city.localeCompare(b.city)
+    );
+
+    console.log("\n========== Contacts Sorted By City ==========");
+
+    this.contacts.forEach(contact => {
+        console.log(contact.toString());
+    });
+}
+
+// UC12 - Sort Contacts by State
+sortByState(): void {
+
+    if (this.contacts.length === 0) {
+        console.log("\nAddress Book is empty.");
+        return;
+    }
+
+    this.contacts.sort((a, b) =>
+        a.state.localeCompare(b.state)
+    );
+
+    console.log("\n========== Contacts Sorted By State ==========");
+
+    this.contacts.forEach(contact => {
+        console.log(contact.toString());
+    });
+}
+
+// UC12 - Sort Contacts by Zip Code
+sortByZip(): void {
+
+    if (this.contacts.length === 0) {
+        console.log("\nAddress Book is empty.");
+        return;
+    }
+
+    this.contacts.sort((a, b) =>
+        a.zip.localeCompare(b.zip)
+    );
+
+    console.log("\n========== Contacts Sorted By Zip Code ==========");
+
+    this.contacts.forEach(contact => {
+        console.log(contact.toString());
+    });
+}
     // UC11 - Sort Contacts by Name
     sortByName(): void {
 
@@ -220,5 +275,6 @@ export class AddressBook {
         this.contacts.forEach(contact => {
             console.log(contact.toString());
         });
+        
     }
 }

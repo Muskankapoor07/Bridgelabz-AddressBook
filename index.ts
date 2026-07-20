@@ -92,7 +92,18 @@ if (addressBook) {
     // ================= UC11 =================
     console.log("\n========== Contacts Sorted By Name ==========");
     addressBook.sortByName();
-}
+
+    // ================= UC12 =================
+    console.log("\n========== Contacts Sorted By City ==========");
+    addressBook.sortByCity();
+
+    console.log("\n========== Contacts Sorted By State ==========");
+    addressBook.sortByState();
+
+    console.log("\n========== Contacts Sorted By Zip Code ==========");
+    addressBook.sortByZip();
+
+} // <-- if(addressBook) yahin close hoga
 
 // ================= UC6 =================
 console.log("\n========== Available Address Books ==========");
