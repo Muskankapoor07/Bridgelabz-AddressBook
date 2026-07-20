@@ -50,7 +50,7 @@ if (addressBook) {
 
     } while (choice.toLowerCase() === "yes");
 
-    // ================= Display Contacts =================
+    // ================= UC5 =================
     console.log("\n========== Address Book ==========");
     addressBook.displayContacts();
 
@@ -81,8 +81,7 @@ if (addressBook) {
 
     const viewState = prompt("\nEnter State to View Persons: ");
     addressBook.viewPersonsByState(viewState);
-
-    // ================= UC10 =================
+        // ================= UC10 =================
     const countCity = prompt("\nEnter City to Count Contacts: ");
     addressBook.countByCity(countCity);
 
@@ -103,11 +102,14 @@ if (addressBook) {
     console.log("\n========== Contacts Sorted By Zip Code ==========");
     addressBook.sortByZip();
 
+    // ================= UC13 =================
+    console.log("\n========== Write Address Book to File ==========");
     addressBook.writeToFile();
 
-addressBook.readFromFile();
+    console.log("\n========== Read Address Book From File ==========");
+    addressBook.readFromFile();
 
-} // <-- if(addressBook) yahin close hoga
+} // End of if(addressBook)
 
 // ================= UC6 =================
 console.log("\n========== Available Address Books ==========");

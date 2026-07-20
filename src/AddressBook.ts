@@ -1,8 +1,7 @@
 import * as fs from "fs";
 import promptSync from "prompt-sync";
-
 import { Contact } from "./Contact";
-
+import { createObjectCsvWriter } from "csv-writer";
 const prompt = promptSync();
 
 export class AddressBook {
@@ -25,13 +24,11 @@ export class AddressBook {
 
         this.contacts.push(contact);
 
-        // UC9 - City Dictionary
         if (!this.cityDictionary.has(contact.city)) {
             this.cityDictionary.set(contact.city, []);
         }
         this.cityDictionary.get(contact.city)?.push(contact);
 
-        // UC9 - State Dictionary
         if (!this.stateDictionary.has(contact.state)) {
             this.stateDictionary.set(contact.state, []);
         }
@@ -79,7 +76,6 @@ export class AddressBook {
 
         const deletedContact = this.contacts[index];
 
-        // Remove from City Dictionary
         this.cityDictionary.set(
             deletedContact.city,
             (this.cityDictionary.get(deletedContact.city) || []).filter(
@@ -87,7 +83,6 @@ export class AddressBook {
             )
         );
 
-        // Remove from State Dictionary
         this.stateDictionary.set(
             deletedContact.state,
             (this.stateDictionary.get(deletedContact.state) || []).filter(
@@ -197,89 +192,7 @@ export class AddressBook {
 
         console.log(`\nNumber of contacts in ${state}: ${count}`);
     }
-// UC12 - Sort Contacts by City
-sortByCity(): void {
-
-    if (this.contacts.length === 0) {
-        console.log("\nAddress Book is empty.");
-        return;
-    }
-
-    this.contacts.sort((a, b) =>
-        a.city.localeCompare(b.city)
-    );
-
-    console.log("\n========== Contacts Sorted By City ==========");
-
-    this.contacts.forEach(contact => {
-        console.log(contact.toString());
-    });
-}
-// UC13 - Write Address Book to File
-writeToFile(): void {
-
-    let data = "";
-
-    this.contacts.forEach(contact => {
-        data += contact.toString() + "\n";
-    });
-
-    fs.writeFileSync("AddressBook.txt", data);
-
-    console.log("\nAddress Book written successfully to AddressBook.txt");
-}
-
-// UC13 - Read Address Book from File
-readFromFile(): void {
-
-    if (!fs.existsSync("AddressBook.txt")) {
-        console.log("\nAddressBook.txt file not found.");
-        return;
-    }
-
-    const data = fs.readFileSync("AddressBook.txt", "utf-8");
-
-    console.log("\n========== Address Book From File ==========");
-    console.log(data);
-}
-// UC12 - Sort Contacts by State
-sortByState(): void {
-
-    if (this.contacts.length === 0) {
-        console.log("\nAddress Book is empty.");
-        return;
-    }
-
-    this.contacts.sort((a, b) =>
-        a.state.localeCompare(b.state)
-    );
-
-    console.log("\n========== Contacts Sorted By State ==========");
-
-    this.contacts.forEach(contact => {
-        console.log(contact.toString());
-    });
-}
-
-// UC12 - Sort Contacts by Zip Code
-sortByZip(): void {
-
-    if (this.contacts.length === 0) {
-        console.log("\nAddress Book is empty.");
-        return;
-    }
-
-    this.contacts.sort((a, b) =>
-        a.zip.localeCompare(b.zip)
-    );
-
-    console.log("\n========== Contacts Sorted By Zip Code ==========");
-
-    this.contacts.forEach(contact => {
-        console.log(contact.toString());
-    });
-}
-    // UC11 - Sort Contacts by Name
+        // UC11 - Sort Contacts by Name
     sortByName(): void {
 
         if (this.contacts.length === 0) {
@@ -303,6 +216,112 @@ sortByZip(): void {
         this.contacts.forEach(contact => {
             console.log(contact.toString());
         });
-        
+    }
+
+    // UC12 - Sort Contacts by City
+    sortByCity(): void {
+
+        if (this.contacts.length === 0) {
+            console.log("\nAddress Book is empty.");
+            return;
+        }
+
+        this.contacts.sort((a, b) =>
+            a.city.localeCompare(b.city)
+        );
+
+        console.log("\n========== Contacts Sorted By City ==========");
+
+        this.contacts.forEach(contact => {
+            console.log(contact.toString());
+        });
+    }
+
+    // UC12 - Sort Contacts by State
+    sortByState(): void {
+
+        if (this.contacts.length === 0) {
+            console.log("\nAddress Book is empty.");
+            return;
+        }
+
+        this.contacts.sort((a, b) =>
+            a.state.localeCompare(b.state)
+        );
+
+        console.log("\n========== Contacts Sorted By State ==========");
+
+        this.contacts.forEach(contact => {
+            console.log(contact.toString());
+        });
+    }
+
+    // UC12 - Sort Contacts by Zip Code
+    sortByZip(): void {
+
+        if (this.contacts.length === 0) {
+            console.log("\nAddress Book is empty.");
+            return;
+        }
+
+        this.contacts.sort((a, b) =>
+            a.zip.localeCompare(b.zip)
+        );
+
+        console.log("\n========== Contacts Sorted By Zip Code ==========");
+
+        this.contacts.forEach(contact => {
+            console.log(contact.toString());
+        });
+    }
+
+    // UC13 - Write Address Book to Text File
+    writeToFile(): void {
+
+        let data = "";
+
+        this.contacts.forEach(contact => {
+            data += contact.toString() + "\n";
+        });
+
+        fs.writeFileSync("AddressBook.txt", data);
+
+        console.log("\nAddress Book written successfully to AddressBook.txt");
+    }
+
+    // UC13 - Read Address Book from Text File
+    readFromFile(): void {
+
+        if (!fs.existsSync("AddressBook.txt")) {
+            console.log("\nAddressBook.txt file not found.");
+            return;
+        }
+
+        const data = fs.readFileSync("AddressBook.txt", "utf-8");
+
+        console.log("\n========== Address Book From File ==========");
+        console.log(data);
+    }
+
+    // UC14 - Write Address Book to CSV File
+    async writeToCSV(): Promise<void> {
+
+        const csvWriter = createObjectCsvWriter({
+            path: "AddressBook.csv",
+            header: [
+                { id: "firstName", title: "First Name" },
+                { id: "lastName", title: "Last Name" },
+                { id: "address", title: "Address" },
+                { id: "city", title: "City" },
+                { id: "state", title: "State" },
+                { id: "zip", title: "Zip Code" },
+                { id: "phoneNumber", title: "Phone Number" },
+                { id: "email", title: "Email" }
+            ]
+        });
+
+        await csvWriter.writeRecords(this.contacts);
+
+        console.log("\nAddress Book written successfully to AddressBook.csv");
     }
 }
