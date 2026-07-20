@@ -43,7 +43,7 @@ if (addressBook) {
             email
         );
 
-        // UC7 - Duplicate check is handled inside addContact()
+        // UC7 - Duplicate Check
         addressBook.addContact(contact);
 
         choice = prompt("\nDo you want to add another contact? (yes/no): ");
@@ -88,6 +88,10 @@ if (addressBook) {
 
     const countState = prompt("\nEnter State to Count Contacts: ");
     addressBook.countByState(countState);
+
+    // ================= UC11 =================
+    console.log("\n========== Contacts Sorted By Name ==========");
+    addressBook.sortByName();
 }
 
 // ================= UC6 =================

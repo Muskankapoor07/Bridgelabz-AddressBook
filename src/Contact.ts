@@ -49,9 +49,10 @@ export class Contact {
         );
     }
 
-    // Optional - Better Printing
+    // UC11 - Print Contact Details
     toString(): string {
         return `
+------ Contact Details ------
 First Name : ${this.firstName}
 Last Name  : ${this.lastName}
 Address    : ${this.address}
