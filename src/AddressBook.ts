@@ -1,4 +1,6 @@
+import * as fs from "fs";
 import promptSync from "prompt-sync";
+
 import { Contact } from "./Contact";
 
 const prompt = promptSync();
@@ -213,7 +215,33 @@ sortByCity(): void {
         console.log(contact.toString());
     });
 }
+// UC13 - Write Address Book to File
+writeToFile(): void {
 
+    let data = "";
+
+    this.contacts.forEach(contact => {
+        data += contact.toString() + "\n";
+    });
+
+    fs.writeFileSync("AddressBook.txt", data);
+
+    console.log("\nAddress Book written successfully to AddressBook.txt");
+}
+
+// UC13 - Read Address Book from File
+readFromFile(): void {
+
+    if (!fs.existsSync("AddressBook.txt")) {
+        console.log("\nAddressBook.txt file not found.");
+        return;
+    }
+
+    const data = fs.readFileSync("AddressBook.txt", "utf-8");
+
+    console.log("\n========== Address Book From File ==========");
+    console.log(data);
+}
 // UC12 - Sort Contacts by State
 sortByState(): void {
 

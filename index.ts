@@ -103,6 +103,10 @@ if (addressBook) {
     console.log("\n========== Contacts Sorted By Zip Code ==========");
     addressBook.sortByZip();
 
+    addressBook.writeToFile();
+
+addressBook.readFromFile();
+
 } // <-- if(addressBook) yahin close hoga
 
 // ================= UC6 =================

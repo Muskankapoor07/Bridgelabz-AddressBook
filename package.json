@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Muskankapoor07/Bridgelabz-AddressBook#readme",
   "devDependencies": {
+    "@types/node": "^26.1.1",
     "@types/prompt-sync": "^4.2.3",
     "typescript": "^7.0.2"
   },
