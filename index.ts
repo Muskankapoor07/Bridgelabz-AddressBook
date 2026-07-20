@@ -108,6 +108,13 @@ if (addressBook) {
 
     console.log("\n========== Read Address Book From File ==========");
     addressBook.readFromFile();
+    // ================= UC15 =================
+
+console.log("\n========== Write Address Book To JSON ==========");
+addressBook.writeToJSON();
+
+console.log("\n========== Read Address Book From JSON ==========");
+addressBook.readFromJSON();
 
 } // End of if(addressBook)
 

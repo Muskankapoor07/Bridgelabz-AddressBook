@@ -217,7 +217,34 @@ export class AddressBook {
             console.log(contact.toString());
         });
     }
+// UC15 - Write Address Book to JSON File
+writeToJSON(): void {
 
+    const jsonData = JSON.stringify(this.contacts, null, 4);
+
+    fs.writeFileSync("AddressBook.json", jsonData);
+
+    console.log("\nAddress Book written successfully to AddressBook.json");
+}
+
+// UC15 - Read Address Book from JSON File
+readFromJSON(): void {
+
+    if (!fs.existsSync("AddressBook.json")) {
+        console.log("\nAddressBook.json file not found.");
+        return;
+    }
+
+    const jsonData = fs.readFileSync("AddressBook.json", "utf-8");
+
+    const contacts: Contact[] = JSON.parse(jsonData);
+
+    console.log("\n========== Address Book From JSON ==========");
+
+    contacts.forEach(contact => {
+        console.log(contact);
+    });
+}
     // UC12 - Sort Contacts by City
     sortByCity(): void {
 
