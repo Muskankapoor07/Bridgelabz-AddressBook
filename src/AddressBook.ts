@@ -1,4 +1,5 @@
 import * as fs from "fs";
+import axios from "axios";
 import promptSync from "prompt-sync";
 import { Contact } from "./Contact";
 import { createObjectCsvWriter } from "csv-writer";
@@ -301,6 +302,50 @@ readFromJSON(): void {
             console.log(contact.toString());
         });
     }
+    // UC16 - Save Contacts to JSON Server
+async saveToServer(): Promise<void> {
+
+    try {
+
+        for (const contact of this.contacts) {
+
+            await axios.post(
+                "http://localhost:3000/contacts",
+                contact
+            );
+
+        }
+
+        console.log("\nContacts saved successfully to JSON Server.");
+
+    } catch (error) {
+
+        console.log("\nError while saving contacts.");
+
+    }
+}
+
+// UC16 - Read Contacts from JSON Server
+async readFromServer(): Promise<void> {
+
+    try {
+
+        const response = await axios.get(
+            "http://localhost:3000/contacts"
+        );
+
+        console.log("\n========== Contacts From JSON Server ==========");
+
+        response.data.forEach((contact: Contact) => {
+            console.log(contact);
+        });
+
+    } catch (error) {
+
+        console.log("\nError while reading contacts.");
+
+    }
+}
 
     // UC13 - Write Address Book to Text File
     writeToFile(): void {

@@ -81,7 +81,8 @@ if (addressBook) {
 
     const viewState = prompt("\nEnter State to View Persons: ");
     addressBook.viewPersonsByState(viewState);
-        // ================= UC10 =================
+
+    // ================= UC10 =================
     const countCity = prompt("\nEnter City to Count Contacts: ");
     addressBook.countByCity(countCity);
 
@@ -103,18 +104,18 @@ if (addressBook) {
     addressBook.sortByZip();
 
     // ================= UC13 =================
-    console.log("\n========== Write Address Book to File ==========");
+    console.log("\n========== Write Address Book To Text File ==========");
     addressBook.writeToFile();
 
-    console.log("\n========== Read Address Book From File ==========");
+    console.log("\n========== Read Address Book From Text File ==========");
     addressBook.readFromFile();
+
     // ================= UC15 =================
+    console.log("\n========== Write Address Book To JSON File ==========");
+    addressBook.writeToJSON();
 
-console.log("\n========== Write Address Book To JSON ==========");
-addressBook.writeToJSON();
-
-console.log("\n========== Read Address Book From JSON ==========");
-addressBook.readFromJSON();
+    console.log("\n========== Read Address Book From JSON File ==========");
+    addressBook.readFromJSON();
 
 } // End of if(addressBook)
 
