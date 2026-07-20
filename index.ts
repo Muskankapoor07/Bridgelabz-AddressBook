@@ -11,6 +11,7 @@ async function main(): Promise<void> {
     const system = new AddressBookSystem();
 
     // ================= UC6 =================
+
     const bookName = prompt("\nEnter Address Book Name: ");
     system.addAddressBook(bookName);
 
@@ -21,6 +22,7 @@ async function main(): Promise<void> {
         let choice: string;
 
         // ================= UC2 & UC5 =================
+
         do {
 
             console.log("\nEnter Contact Details:");
@@ -52,10 +54,12 @@ async function main(): Promise<void> {
         } while (choice.toLowerCase() === "yes");
 
         // ================= UC5 =================
+
         console.log("\n========== Address Book ==========");
         addressBook.displayContacts();
 
         // ================= UC3 =================
+
         const editName = prompt("\nEnter First Name to Edit: ");
         addressBook.editContact(editName);
 
@@ -63,6 +67,7 @@ async function main(): Promise<void> {
         addressBook.displayContacts();
 
         // ================= UC4 =================
+
         const deleteName = prompt("\nEnter First Name to Delete: ");
         addressBook.deleteContact(deleteName);
 
@@ -70,6 +75,7 @@ async function main(): Promise<void> {
         addressBook.displayContacts();
 
         // ================= UC8 =================
+
         const searchCity = prompt("\nEnter City to Search: ");
         addressBook.searchByCity(searchCity);
 
@@ -77,6 +83,7 @@ async function main(): Promise<void> {
         addressBook.searchByState(searchState);
 
         // ================= UC9 =================
+
         const viewCity = prompt("\nEnter City to View Persons: ");
         addressBook.viewPersonsByCity(viewCity);
 
@@ -84,6 +91,7 @@ async function main(): Promise<void> {
         addressBook.viewPersonsByState(viewState);
 
         // ================= UC10 =================
+
         const countCity = prompt("\nEnter City to Count Contacts: ");
         addressBook.countByCity(countCity);
 
@@ -91,20 +99,22 @@ async function main(): Promise<void> {
         addressBook.countByState(countState);
 
         // ================= UC11 =================
+
         console.log("\n========== Contacts Sorted By Name ==========");
         addressBook.sortByName();
 
         // ================= UC12 =================
+
         console.log("\n========== Contacts Sorted By City ==========");
         addressBook.sortByCity();
 
         console.log("\n========== Contacts Sorted By State ==========");
         addressBook.sortByState();
 
-        console.log("\n========== Contacts Sorted By Zip Code ==========");
+        console.log("\n========== Contacts Sorted By Zip ==========");
         addressBook.sortByZip();
+                // ================= UC13 =================
 
-        // ================= UC13 =================
         console.log("\n========== Write Address Book To Text File ==========");
         addressBook.writeToFile();
 
@@ -112,10 +122,12 @@ async function main(): Promise<void> {
         addressBook.readFromFile();
 
         // ================= UC14 =================
+
         console.log("\n========== Write Address Book To CSV File ==========");
         await addressBook.writeToCSV();
 
         // ================= UC15 =================
+
         console.log("\n========== Write Address Book To JSON File ==========");
         addressBook.writeToJSON();
 
@@ -123,6 +135,7 @@ async function main(): Promise<void> {
         addressBook.readFromJSON();
 
         // ================= UC16 =================
+
         console.log("\n========== Save Contacts To JSON Server ==========");
         await addressBook.saveToServer();
 
@@ -130,17 +143,28 @@ async function main(): Promise<void> {
         await addressBook.readFromServer();
 
         // ================= UC17 =================
+
         console.log("\n========== Async Write To File ==========");
         await addressBook.writeToFileAsync();
 
         console.log("\n========== Async Read From File ==========");
         await addressBook.readFromFileAsync();
 
+        // ================= UC18 =================
+
+        console.log("\n========== Save Address Book To Database ==========");
+        await addressBook.saveToDatabase();
+
     }
 
     // ================= UC6 =================
+
     console.log("\n========== Available Address Books ==========");
     system.displayAddressBooks();
+
 }
 
-main();
+main().catch((error) => {
+    console.error("\nApplication Error:");
+    console.error(error);
+});

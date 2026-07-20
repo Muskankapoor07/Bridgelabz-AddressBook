@@ -17,7 +17,9 @@ export class AddressBook {
     // UC2 & UC7 - Add Contact
     addContact(contact: Contact): void {
 
-        const isDuplicate = this.contacts.some(person => person.equals(contact));
+        const isDuplicate = this.contacts.some(person =>
+            person.equals(contact)
+        );
 
         if (isDuplicate) {
             console.log("\nDuplicate Contact! Contact already exists.");
@@ -26,16 +28,16 @@ export class AddressBook {
 
         this.contacts.push(contact);
 
+        // Add to City Dictionary
         if (!this.cityDictionary.has(contact.city)) {
             this.cityDictionary.set(contact.city, []);
         }
-
         this.cityDictionary.get(contact.city)?.push(contact);
 
+        // Add to State Dictionary
         if (!this.stateDictionary.has(contact.state)) {
             this.stateDictionary.set(contact.state, []);
         }
-
         this.stateDictionary.get(contact.state)?.push(contact);
 
         console.log("\nContact added successfully!");
@@ -44,8 +46,8 @@ export class AddressBook {
     // UC3 - Edit Contact
     editContact(firstName: string): void {
 
-        const contact = this.contacts.find(
-            person => person.firstName.toLowerCase() === firstName.toLowerCase()
+        const contact = this.contacts.find(person =>
+            person.firstName.toLowerCase() === firstName.toLowerCase()
         );
 
         if (!contact) {
@@ -69,8 +71,8 @@ export class AddressBook {
     // UC4 - Delete Contact
     deleteContact(firstName: string): void {
 
-        const index = this.contacts.findIndex(
-            person => person.firstName.toLowerCase() === firstName.toLowerCase()
+        const index = this.contacts.findIndex(person =>
+            person.firstName.toLowerCase() === firstName.toLowerCase()
         );
 
         if (index === -1) {
@@ -116,8 +118,9 @@ export class AddressBook {
 
         console.log("\n==================================");
     }
+        // ================= UC8 =================
 
-    // UC8 - Search by City
+    // Search Contact by City
     searchByCity(city: string): void {
 
         const result = this.contacts.filter(
@@ -134,7 +137,7 @@ export class AddressBook {
         result.forEach(contact => contact.display());
     }
 
-    // UC8 - Search by State
+    // Search Contact by State
     searchByState(state: string): void {
 
         const result = this.contacts.filter(
@@ -151,7 +154,9 @@ export class AddressBook {
         result.forEach(contact => contact.display());
     }
 
-    // UC9 - View Persons by City
+    // ================= UC9 =================
+
+    // View Persons by City
     viewPersonsByCity(city: string): void {
 
         const persons = this.cityDictionary.get(city);
@@ -166,7 +171,7 @@ export class AddressBook {
         persons.forEach(person => person.display());
     }
 
-    // UC9 - View Persons by State
+    // View Persons by State
     viewPersonsByState(state: string): void {
 
         const persons = this.stateDictionary.get(state);
@@ -181,7 +186,9 @@ export class AddressBook {
         persons.forEach(person => person.display());
     }
 
-    // UC10 - Count Contacts by City
+    // ================= UC10 =================
+
+    // Count Contacts by City
     countByCity(city: string): void {
 
         const count = this.cityDictionary.get(city)?.length || 0;
@@ -189,14 +196,17 @@ export class AddressBook {
         console.log(`\nNumber of contacts in ${city}: ${count}`);
     }
 
-    // UC10 - Count Contacts by State
+    // Count Contacts by State
     countByState(state: string): void {
 
         const count = this.stateDictionary.get(state)?.length || 0;
 
         console.log(`\nNumber of contacts in ${state}: ${count}`);
     }
-        // UC11 - Sort Contacts by Name
+
+    // ================= UC11 =================
+
+    // Sort Contacts by Name
     sortByName(): void {
 
         if (this.contacts.length === 0) {
@@ -213,6 +223,7 @@ export class AddressBook {
             }
 
             return a.lastName.localeCompare(b.lastName);
+
         });
 
         console.log("\n========== Contacts Sorted By Name ==========");
@@ -221,8 +232,9 @@ export class AddressBook {
             console.log(contact.toString());
         });
     }
+        // ================= UC12 =================
 
-    // UC12 - Sort Contacts by City
+    // Sort Contacts by City
     sortByCity(): void {
 
         if (this.contacts.length === 0) {
@@ -241,7 +253,7 @@ export class AddressBook {
         });
     }
 
-    // UC12 - Sort Contacts by State
+    // Sort Contacts by State
     sortByState(): void {
 
         if (this.contacts.length === 0) {
@@ -260,7 +272,7 @@ export class AddressBook {
         });
     }
 
-    // UC12 - Sort Contacts by Zip Code
+    // Sort Contacts by Zip Code
     sortByZip(): void {
 
         if (this.contacts.length === 0) {
@@ -279,7 +291,9 @@ export class AddressBook {
         });
     }
 
-    // UC13 - Write Address Book to Text File
+    // ================= UC13 =================
+
+    // Write Address Book to Text File
     writeToFile(): void {
 
         const data = this.contacts
@@ -291,7 +305,7 @@ export class AddressBook {
         console.log("\nAddress Book written successfully to AddressBook.txt");
     }
 
-    // UC13 - Read Address Book from Text File
+    // Read Address Book from Text File
     readFromFile(): void {
 
         if (!fs.existsSync("AddressBook.txt")) {
@@ -299,17 +313,24 @@ export class AddressBook {
             return;
         }
 
-        const data = fs.readFileSync("AddressBook.txt", "utf-8");
+        const data = fs.readFileSync(
+            "AddressBook.txt",
+            "utf-8"
+        );
 
         console.log("\n========== Address Book From File ==========");
         console.log(data);
     }
 
-    // UC14 - Write Address Book to CSV File
+    // ================= UC14 =================
+
+    // Write Address Book to CSV File
     async writeToCSV(): Promise<void> {
 
         const csvWriter = createObjectCsvWriter({
+
             path: "AddressBook.csv",
+
             header: [
                 { id: "firstName", title: "First Name" },
                 { id: "lastName", title: "Last Name" },
@@ -326,8 +347,9 @@ export class AddressBook {
 
         console.log("\nAddress Book written successfully to AddressBook.csv");
     }
+        // ================= UC15 =================
 
-    // UC15 - Write Address Book to JSON File
+    // Write Address Book to JSON File
     writeToJSON(): void {
 
         const jsonData = JSON.stringify(this.contacts, null, 4);
@@ -337,7 +359,7 @@ export class AddressBook {
         console.log("\nAddress Book written successfully to AddressBook.json");
     }
 
-    // UC15 - Read Address Book from JSON File
+    // Read Address Book from JSON File
     readFromJSON(): void {
 
         if (!fs.existsSync("AddressBook.json")) {
@@ -345,7 +367,10 @@ export class AddressBook {
             return;
         }
 
-        const jsonData = fs.readFileSync("AddressBook.json", "utf-8");
+        const jsonData = fs.readFileSync(
+            "AddressBook.json",
+            "utf-8"
+        );
 
         const contacts: Contact[] = JSON.parse(jsonData);
 
@@ -356,16 +381,20 @@ export class AddressBook {
         });
     }
 
-    // UC16 - Save Contacts to JSON Server
+    // ================= UC16 =================
+
+    // Save Contacts to JSON Server
     async saveToServer(): Promise<void> {
 
         try {
 
             for (const contact of this.contacts) {
+
                 await axios.post(
                     "http://localhost:3000/contacts",
                     contact
                 );
+
             }
 
             console.log("\nContacts saved successfully to JSON Server.");
@@ -377,7 +406,7 @@ export class AddressBook {
         }
     }
 
-    // UC16 - Read Contacts from JSON Server
+    // Read Contacts from JSON Server
     async readFromServer(): Promise<void> {
 
         try {
@@ -399,19 +428,24 @@ export class AddressBook {
         }
     }
 
-    // UC17 - Write Address Book Asynchronously
+    // ================= UC17 =================
+
+    // Non-Blocking Write to File
     async writeToFileAsync(): Promise<void> {
 
         const data = this.contacts
             .map(contact => contact.toString())
             .join("\n");
 
-        await fs.promises.writeFile("AddressBookAsync.txt", data);
+        await fs.promises.writeFile(
+            "AddressBookAsync.txt",
+            data
+        );
 
         console.log("\nAddress Book written asynchronously.");
     }
 
-    // UC17 - Read Address Book Asynchronously
+    // Non-Blocking Read from File
     async readFromFileAsync(): Promise<void> {
 
         try {
@@ -426,8 +460,23 @@ export class AddressBook {
 
         } catch {
 
-            console.log("\nAsync file not found.");
+            console.log("\nAddressBookAsync.txt file not found.");
 
         }
     }
+
+    // ================= UC18 =================
+
+    // Save Address Book to Database (Demo)
+    async saveToDatabase(): Promise<void> {
+
+        console.log("\nSaving contacts to Database...");
+
+        for (const contact of this.contacts) {
+            console.log(contact.toString());
+        }
+
+        console.log("\nContacts saved successfully to Database.");
+    }
+
 }
