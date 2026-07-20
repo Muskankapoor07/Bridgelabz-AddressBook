@@ -1,8 +1,9 @@
 import * as fs from "fs";
-import axios from "axios";
 import promptSync from "prompt-sync";
-import { Contact } from "./Contact";
 import { createObjectCsvWriter } from "csv-writer";
+import axios from "axios";
+import { Contact } from "./Contact";
+
 const prompt = promptSync();
 
 export class AddressBook {
@@ -28,11 +29,13 @@ export class AddressBook {
         if (!this.cityDictionary.has(contact.city)) {
             this.cityDictionary.set(contact.city, []);
         }
+
         this.cityDictionary.get(contact.city)?.push(contact);
 
         if (!this.stateDictionary.has(contact.state)) {
             this.stateDictionary.set(contact.state, []);
         }
+
         this.stateDictionary.get(contact.state)?.push(contact);
 
         console.log("\nContact added successfully!");
@@ -218,34 +221,7 @@ export class AddressBook {
             console.log(contact.toString());
         });
     }
-// UC15 - Write Address Book to JSON File
-writeToJSON(): void {
 
-    const jsonData = JSON.stringify(this.contacts, null, 4);
-
-    fs.writeFileSync("AddressBook.json", jsonData);
-
-    console.log("\nAddress Book written successfully to AddressBook.json");
-}
-
-// UC15 - Read Address Book from JSON File
-readFromJSON(): void {
-
-    if (!fs.existsSync("AddressBook.json")) {
-        console.log("\nAddressBook.json file not found.");
-        return;
-    }
-
-    const jsonData = fs.readFileSync("AddressBook.json", "utf-8");
-
-    const contacts: Contact[] = JSON.parse(jsonData);
-
-    console.log("\n========== Address Book From JSON ==========");
-
-    contacts.forEach(contact => {
-        console.log(contact);
-    });
-}
     // UC12 - Sort Contacts by City
     sortByCity(): void {
 
@@ -302,59 +278,13 @@ readFromJSON(): void {
             console.log(contact.toString());
         });
     }
-    // UC16 - Save Contacts to JSON Server
-async saveToServer(): Promise<void> {
-
-    try {
-
-        for (const contact of this.contacts) {
-
-            await axios.post(
-                "http://localhost:3000/contacts",
-                contact
-            );
-
-        }
-
-        console.log("\nContacts saved successfully to JSON Server.");
-
-    } catch (error) {
-
-        console.log("\nError while saving contacts.");
-
-    }
-}
-
-// UC16 - Read Contacts from JSON Server
-async readFromServer(): Promise<void> {
-
-    try {
-
-        const response = await axios.get(
-            "http://localhost:3000/contacts"
-        );
-
-        console.log("\n========== Contacts From JSON Server ==========");
-
-        response.data.forEach((contact: Contact) => {
-            console.log(contact);
-        });
-
-    } catch (error) {
-
-        console.log("\nError while reading contacts.");
-
-    }
-}
 
     // UC13 - Write Address Book to Text File
     writeToFile(): void {
 
-        let data = "";
-
-        this.contacts.forEach(contact => {
-            data += contact.toString() + "\n";
-        });
+        const data = this.contacts
+            .map(contact => contact.toString())
+            .join("\n");
 
         fs.writeFileSync("AddressBook.txt", data);
 
@@ -395,5 +325,109 @@ async readFromServer(): Promise<void> {
         await csvWriter.writeRecords(this.contacts);
 
         console.log("\nAddress Book written successfully to AddressBook.csv");
+    }
+
+    // UC15 - Write Address Book to JSON File
+    writeToJSON(): void {
+
+        const jsonData = JSON.stringify(this.contacts, null, 4);
+
+        fs.writeFileSync("AddressBook.json", jsonData);
+
+        console.log("\nAddress Book written successfully to AddressBook.json");
+    }
+
+    // UC15 - Read Address Book from JSON File
+    readFromJSON(): void {
+
+        if (!fs.existsSync("AddressBook.json")) {
+            console.log("\nAddressBook.json file not found.");
+            return;
+        }
+
+        const jsonData = fs.readFileSync("AddressBook.json", "utf-8");
+
+        const contacts: Contact[] = JSON.parse(jsonData);
+
+        console.log("\n========== Address Book From JSON ==========");
+
+        contacts.forEach(contact => {
+            console.log(contact);
+        });
+    }
+
+    // UC16 - Save Contacts to JSON Server
+    async saveToServer(): Promise<void> {
+
+        try {
+
+            for (const contact of this.contacts) {
+                await axios.post(
+                    "http://localhost:3000/contacts",
+                    contact
+                );
+            }
+
+            console.log("\nContacts saved successfully to JSON Server.");
+
+        } catch (error) {
+
+            console.log("\nError while saving contacts.");
+
+        }
+    }
+
+    // UC16 - Read Contacts from JSON Server
+    async readFromServer(): Promise<void> {
+
+        try {
+
+            const response = await axios.get(
+                "http://localhost:3000/contacts"
+            );
+
+            console.log("\n========== Contacts From JSON Server ==========");
+
+            response.data.forEach((contact: Contact) => {
+                console.log(contact);
+            });
+
+        } catch (error) {
+
+            console.log("\nError while reading contacts.");
+
+        }
+    }
+
+    // UC17 - Write Address Book Asynchronously
+    async writeToFileAsync(): Promise<void> {
+
+        const data = this.contacts
+            .map(contact => contact.toString())
+            .join("\n");
+
+        await fs.promises.writeFile("AddressBookAsync.txt", data);
+
+        console.log("\nAddress Book written asynchronously.");
+    }
+
+    // UC17 - Read Address Book Asynchronously
+    async readFromFileAsync(): Promise<void> {
+
+        try {
+
+            const data = await fs.promises.readFile(
+                "AddressBookAsync.txt",
+                "utf-8"
+            );
+
+            console.log("\n========== Async Address Book ==========");
+            console.log(data);
+
+        } catch {
+
+            console.log("\nAsync file not found.");
+
+        }
     }
 }

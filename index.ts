@@ -4,121 +4,143 @@ import { AddressBookSystem } from "./src/AddressBookSystem";
 
 const prompt = promptSync();
 
-console.log("========== Welcome to Address Book System ==========");
+async function main(): Promise<void> {
 
-const system = new AddressBookSystem();
+    console.log("========== Welcome to Address Book System ==========");
 
-// ================= UC6 =================
-const bookName = prompt("\nEnter Address Book Name: ");
-system.addAddressBook(bookName);
+    const system = new AddressBookSystem();
 
-const addressBook = system.getAddressBook(bookName);
+    // ================= UC6 =================
+    const bookName = prompt("\nEnter Address Book Name: ");
+    system.addAddressBook(bookName);
 
-if (addressBook) {
+    const addressBook = system.getAddressBook(bookName);
 
-    let choice: string;
+    if (addressBook) {
 
-    // ================= UC2 & UC5 =================
-    do {
+        let choice: string;
 
-        console.log("\nEnter Contact Details:");
+        // ================= UC2 & UC5 =================
+        do {
 
-        const firstName = prompt("First Name: ");
-        const lastName = prompt("Last Name: ");
-        const address = prompt("Address: ");
-        const city = prompt("City: ");
-        const state = prompt("State: ");
-        const zip = prompt("Zip Code: ");
-        const phone = prompt("Phone Number: ");
-        const email = prompt("Email: ");
+            console.log("\nEnter Contact Details:");
 
-        const contact = new Contact(
-            firstName,
-            lastName,
-            address,
-            city,
-            state,
-            zip,
-            phone,
-            email
-        );
+            const firstName = prompt("First Name: ");
+            const lastName = prompt("Last Name: ");
+            const address = prompt("Address: ");
+            const city = prompt("City: ");
+            const state = prompt("State: ");
+            const zip = prompt("Zip Code: ");
+            const phone = prompt("Phone Number: ");
+            const email = prompt("Email: ");
 
-        // UC7 - Duplicate Check
-        addressBook.addContact(contact);
+            const contact = new Contact(
+                firstName,
+                lastName,
+                address,
+                city,
+                state,
+                zip,
+                phone,
+                email
+            );
 
-        choice = prompt("\nDo you want to add another contact? (yes/no): ");
+            addressBook.addContact(contact);
 
-    } while (choice.toLowerCase() === "yes");
+            choice = prompt("\nDo you want to add another contact? (yes/no): ");
 
-    // ================= UC5 =================
-    console.log("\n========== Address Book ==========");
-    addressBook.displayContacts();
+        } while (choice.toLowerCase() === "yes");
 
-    // ================= UC3 =================
-    const editName = prompt("\nEnter First Name to Edit: ");
-    addressBook.editContact(editName);
+        // ================= UC5 =================
+        console.log("\n========== Address Book ==========");
+        addressBook.displayContacts();
 
-    console.log("\n========== After Editing ==========");
-    addressBook.displayContacts();
+        // ================= UC3 =================
+        const editName = prompt("\nEnter First Name to Edit: ");
+        addressBook.editContact(editName);
 
-    // ================= UC4 =================
-    const deleteName = prompt("\nEnter First Name to Delete: ");
-    addressBook.deleteContact(deleteName);
+        console.log("\n========== After Editing ==========");
+        addressBook.displayContacts();
 
-    console.log("\n========== After Deletion ==========");
-    addressBook.displayContacts();
+        // ================= UC4 =================
+        const deleteName = prompt("\nEnter First Name to Delete: ");
+        addressBook.deleteContact(deleteName);
 
-    // ================= UC8 =================
-    const searchCity = prompt("\nEnter City to Search: ");
-    addressBook.searchByCity(searchCity);
+        console.log("\n========== After Deletion ==========");
+        addressBook.displayContacts();
 
-    const searchState = prompt("\nEnter State to Search: ");
-    addressBook.searchByState(searchState);
+        // ================= UC8 =================
+        const searchCity = prompt("\nEnter City to Search: ");
+        addressBook.searchByCity(searchCity);
 
-    // ================= UC9 =================
-    const viewCity = prompt("\nEnter City to View Persons: ");
-    addressBook.viewPersonsByCity(viewCity);
+        const searchState = prompt("\nEnter State to Search: ");
+        addressBook.searchByState(searchState);
 
-    const viewState = prompt("\nEnter State to View Persons: ");
-    addressBook.viewPersonsByState(viewState);
+        // ================= UC9 =================
+        const viewCity = prompt("\nEnter City to View Persons: ");
+        addressBook.viewPersonsByCity(viewCity);
 
-    // ================= UC10 =================
-    const countCity = prompt("\nEnter City to Count Contacts: ");
-    addressBook.countByCity(countCity);
+        const viewState = prompt("\nEnter State to View Persons: ");
+        addressBook.viewPersonsByState(viewState);
 
-    const countState = prompt("\nEnter State to Count Contacts: ");
-    addressBook.countByState(countState);
+        // ================= UC10 =================
+        const countCity = prompt("\nEnter City to Count Contacts: ");
+        addressBook.countByCity(countCity);
 
-    // ================= UC11 =================
-    console.log("\n========== Contacts Sorted By Name ==========");
-    addressBook.sortByName();
+        const countState = prompt("\nEnter State to Count Contacts: ");
+        addressBook.countByState(countState);
 
-    // ================= UC12 =================
-    console.log("\n========== Contacts Sorted By City ==========");
-    addressBook.sortByCity();
+        // ================= UC11 =================
+        console.log("\n========== Contacts Sorted By Name ==========");
+        addressBook.sortByName();
 
-    console.log("\n========== Contacts Sorted By State ==========");
-    addressBook.sortByState();
+        // ================= UC12 =================
+        console.log("\n========== Contacts Sorted By City ==========");
+        addressBook.sortByCity();
 
-    console.log("\n========== Contacts Sorted By Zip Code ==========");
-    addressBook.sortByZip();
+        console.log("\n========== Contacts Sorted By State ==========");
+        addressBook.sortByState();
 
-    // ================= UC13 =================
-    console.log("\n========== Write Address Book To Text File ==========");
-    addressBook.writeToFile();
+        console.log("\n========== Contacts Sorted By Zip Code ==========");
+        addressBook.sortByZip();
 
-    console.log("\n========== Read Address Book From Text File ==========");
-    addressBook.readFromFile();
+        // ================= UC13 =================
+        console.log("\n========== Write Address Book To Text File ==========");
+        addressBook.writeToFile();
 
-    // ================= UC15 =================
-    console.log("\n========== Write Address Book To JSON File ==========");
-    addressBook.writeToJSON();
+        console.log("\n========== Read Address Book From Text File ==========");
+        addressBook.readFromFile();
 
-    console.log("\n========== Read Address Book From JSON File ==========");
-    addressBook.readFromJSON();
+        // ================= UC14 =================
+        console.log("\n========== Write Address Book To CSV File ==========");
+        await addressBook.writeToCSV();
 
-} // End of if(addressBook)
+        // ================= UC15 =================
+        console.log("\n========== Write Address Book To JSON File ==========");
+        addressBook.writeToJSON();
 
-// ================= UC6 =================
-console.log("\n========== Available Address Books ==========");
-system.displayAddressBooks();
+        console.log("\n========== Read Address Book From JSON File ==========");
+        addressBook.readFromJSON();
+
+        // ================= UC16 =================
+        console.log("\n========== Save Contacts To JSON Server ==========");
+        await addressBook.saveToServer();
+
+        console.log("\n========== Read Contacts From JSON Server ==========");
+        await addressBook.readFromServer();
+
+        // ================= UC17 =================
+        console.log("\n========== Async Write To File ==========");
+        await addressBook.writeToFileAsync();
+
+        console.log("\n========== Async Read From File ==========");
+        await addressBook.readFromFileAsync();
+
+    }
+
+    // ================= UC6 =================
+    console.log("\n========== Available Address Books ==========");
+    system.displayAddressBooks();
+}
+
+main();
